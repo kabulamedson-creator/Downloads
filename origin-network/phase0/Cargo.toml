@@ -1,0 +1,26 @@
+[workspace]
+members = [
+    "crates/poo-core",
+    # Add other crates here as they are created
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+authors = ["The Origin Network Contributors <dev@origin-network.org>"]
+repository = "https://github.com/origin-network/phase0"
+description = "The Origin Network v3.0 - Proof of Origin Core Cryptographic SDK"
+keywords = ["cryptography", "provenance", "zero-knowledge", "attestation"]
+categories = ["cryptography", "no-std"]
+
+[workspace.dependencies]
+# Workspace-wide dependencies (if any)
+# Example: serde = { version = "1.0", features = ["derive"] }
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"
+incremental = false

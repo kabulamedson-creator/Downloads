@@ -1,0 +1,35 @@
+version: 2
+updates:
+  - package-ecosystem: "cargo"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    reviewers:
+      - "@origin-network/core-devs"
+    assignees:
+      - "@origin-network/core-devs"
+    labels:
+      - "dependencies"
+      - "rust"
+    commit-message:
+      prefix: "chore"
+      prefix-development: "chore"
+      include: "scope"
+
+  - package-ecosystem: "npm"
+    directory: "/bindings/ts"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    reviewers:
+      - "@origin-network/ts-devs"
+    assignees:
+      - "@origin-network/ts-devs"
+    labels:
+      - "dependencies"
+      - "typescript"
+    commit-message:
+      prefix: "chore"
+      prefix-development: "chore"
+      include: "scope"

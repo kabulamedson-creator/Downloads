@@ -1,0 +1,66 @@
+[package]
+name = "poo-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+authors = ["The Origin Network Contributors <dev@origin-network.org>"]
+repository = "https://github.com/origin-network/phase0"
+description = "Proof of Origin v3.0 Core Cryptographic Library"
+keywords = ["cryptography", "provenance", "ed25519", "hash", "zero-knowledge"]
+categories = ["cryptographic-primitives", "no-std"]
+documentation = "https://docs-origin-network.org/poo-core"
+readme = "../../README.md"
+
+[features]
+default = ["std"]
+std = []
+napi = ["napi-rs", "tokio"]
+
+[dependencies]
+# Cryptographic primitives
+ed25519-dalek = { version = "2.0.0", features = ["serde"] }
+# For constant-time operations
+subtle = { version = "2.5.0", features = ["constant_time_eq"] }
+# For error handling
+thiserror = { version = "1.0.0", features = ["std"] }
+# For serialization (optional)
+serde = { version = "1.0", features = ["derive"], optional = true }
+# For SHA-256
+sha2 = { version = "0.10.0", optional = true }
+# For randomness in testing (only in dev)
+rand = { version = "0.8.0", optional = true }
+# For lazy_static or once_cell (if needed)
+once_cell = { version = "1.17.0", optional = true }
+# For napi-rs bindings (optional)
+napi-rs = { version = "2.0.0", optional = true }
+# For async runtime when napi feature is enabled
+tokio = { version = "1.0", optional = true }
+# For async trait (required for async functions in core)
+async-trait = { version = "0.1.0" }
+
+[dev-dependencies]
+# For property-based testing
+proptest = { version = "1.4.0" }
+# For tracing in tests
+tracing = { version = "0.1.0", optional = true }
+tracing-subscriber = { version = "0.3.0", optional = true }
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"
+incremental = false
+# Optimize for size
+opt-level = "z"
+
+[profile.dev]
+# Enable overflow checks and debug assertions
+overflow-checks = true
+debug = true
+
+[profile.test]
+inherits = "dev"
+
+[profile.bench]
+inherits = "release"

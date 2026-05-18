@@ -1,0 +1,45 @@
+{
+  "name": "@origin-network/poo-bindings",
+  "version": "0.1.0",
+  "description": "TypeScript bindings for The Origin Network Proof of Origin v3.0",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "scripts": {
+    "build": "napi build --platform --release",
+    "build:debug": "napi build --platform --debug",
+    "test": "jest",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "lint": "eslint \"src/**/*.ts\"",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "cryptography",
+    "provenance",
+    "origin-network",
+    "poo"
+  ],
+  "author": "The Origin Network Contributors <dev@origin-network.org>",
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/origin-network/phase0.git",
+    "directory": "bindings/ts"
+  },
+  "bugs": {
+    "url": "https://github.com/origin-network/phase0/issues"
+  },
+  "homepage": "https://github.com/origin-network/phase0#readme",
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "jest": "^29.5.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@napi-rs/cli": "^2.0.0"
+  }
+}
